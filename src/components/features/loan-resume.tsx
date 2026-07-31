@@ -1,7 +1,13 @@
+"use client";
+
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { CheckIcon, Share2Icon } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardAction,
   CardContent,
   CardHeader,
   CardTitle,
@@ -21,6 +27,7 @@ type LoanResumeProps = {
   interestRate: number;
   monthlySchedule: Payment[];
   biweeklySchedule: Payment[];
+  shareUrl: string;
 };
 
 export function LoanResume({
@@ -30,17 +37,32 @@ export function LoanResume({
   interestRate,
   monthlySchedule,
   biweeklySchedule,
+  shareUrl,
 }: LoanResumeProps) {
   const dueDate = monthlySchedule[monthlySchedule.length - 1]?.dueDate;
   const totalToPay = biweeklySchedule.reduce(
     (prev, curr) => prev + curr.totalPayment,
     0,
   );
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    if (!shareUrl) return;
+    await navigator.clipboard.writeText(shareUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Resumen del crédito</CardTitle>
+        <CardAction>
+          <Button variant="outline" size="sm" onClick={handleShare}>
+            {copied ? <CheckIcon /> : <Share2Icon />}
+            {copied ? "¡Copiado!" : "Compartir"}
+          </Button>
+        </CardAction>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-4 gap-1">
