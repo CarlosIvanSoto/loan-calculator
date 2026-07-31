@@ -22,7 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Payment } from "./loan-calculator"
+import { Payment } from "@/lib/loan-calculator"
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 
